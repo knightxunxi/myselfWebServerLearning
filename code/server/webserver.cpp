@@ -131,7 +131,7 @@ bool WebServer::InitSocket_()
         return false;
     }
 
-    ret == epoller_->AddFd(listenFd_,listenEvent_ | EPOLLIN);
+    ret = epoller_->AddFd(listenFd_,listenEvent_ | EPOLLIN);
     if(ret == 0){
         LOG_ERROR("Add listen error!");
         close(listenFd_);
@@ -280,5 +280,5 @@ void WebServer::OnProcess(HttpConn *client)
 int WebServer::SetFdNonblock(int fd)
 {
     assert(fd>0);
-    return fcntl(fd,F_SETFL,fcntl(fd,F_GETFD,0) | O_NONBLOCK);
+    return fcntl(fd,F_SETFL,fcntl(fd,F_SETFL,0) | O_NONBLOCK);
 }

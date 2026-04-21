@@ -106,7 +106,7 @@ void HttpResponse::ErrorContent(Buffer &buff, std::string message)
     std::string status;
 
     body += "<html><title>Error</title>";
-    body += "<body> bgcolor=\"ffffff\">";
+    body += "<body bgcolor=\"ffffff\">";
     if(CODE_STATUS.count(code_)==1){
         status = CODE_STATUS.find(code_)->second;
     }else{
@@ -116,7 +116,7 @@ void HttpResponse::ErrorContent(Buffer &buff, std::string message)
     body += "<p>"+message+"</p>";
     body += "<hr><em>TinyWebServer</em></body></html>";
 
-    buff.Append("Content-length" + std::to_string(body.size())+"\r\n\r\n");
+    buff.Append("Content-length: " + std::to_string(body.size())+"\r\n\r\n");
     buff.Append(body);
 
 }
@@ -130,7 +130,7 @@ void HttpResponse::AddStateLine_(Buffer &buff)
         code_ = 400;
         status = CODE_STATUS.find(400)->second;
     }
-    buff.Append("HTTP/1.1"+ std::to_string(code_)+" "+ status+ "\r\n");
+    buff.Append("HTTP/1.1 "+ std::to_string(code_)+" "+ status+ "\r\n");
 }
 
 void HttpResponse::AddHeader_(Buffer &buff)
@@ -174,7 +174,7 @@ void HttpResponse::ErrorHtml_()
 
 std::string HttpResponse::GetFileType_()
 {
-    std::string::size_type idx = path_.find_last_of(',');
+    std::string::size_type idx = path_.find_last_of('.');
     if(idx == std::string::npos){
         return "text/plain";
     }

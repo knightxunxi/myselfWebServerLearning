@@ -38,7 +38,7 @@ void Buffer::HasWritten(size_t len)
 
 void Buffer::Retrieve(size_t len)
 {
-    assert(len<ReadableBytes());
+    assert(len <= ReadableBytes());
     readPos_+=len;
 }
 
@@ -81,7 +81,7 @@ void Buffer::Append(const char *str, size_t len)
 {
     assert(str);
     EnsureWriteable(len);
-    std::copy(str,str+len,BeginPtr());
+    std::copy(str,str+len,BeginWrite());
     HasWritten(len);
 }
 

@@ -13,7 +13,7 @@ const std::unordered_map<std::string,int> HttpRequest::DEFAULT_HTML_TAG{
 void HttpRequest::Init()
 {
     method_ = path_ = version_ = body_ = "";
-    state_ = REQUEST_lINE;
+    state_ = REQUEST_LINE;
     header_.clear();
     post_.clear();
 }
@@ -29,7 +29,7 @@ bool HttpRequest::parse(Buffer &buff)
         std::string line(buff.Peek(),lineEnd);
         switch (state_)
         {
-        case  REQUEST_lINE:
+        case  REQUEST_LINE:
             if(!ParseRequestLine_(line)){
                 return false;
             }
@@ -106,7 +106,7 @@ bool HttpRequest::IsKeepAlive() const
 
 bool HttpRequest::ParseRequestLine_(const std::string &line)
 {
-    std::regex patten("^([^]*) ([^]*) HTTP/([^]*)$");
+    std::regex patten("^([^ ]*) ([^ ]*) HTTP/([^ ]*)$");
     std::smatch subMatch;
     if(std::regex_match(line,subMatch,patten)){
         method_ = subMatch[1];
@@ -237,7 +237,7 @@ bool HttpRequest::UserVerify(const std::string &name, const std::string &pwd, bo
     }
     res =mysql_store_result(sql);
     j = mysql_num_fields(res);
-    fields = mysql_fetch_field(res);
+    fields = mysql_fetch_fields(res);
 
     while (MYSQL_ROW row = mysql_fetch_row(res))
     {

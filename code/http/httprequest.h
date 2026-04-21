@@ -18,7 +18,7 @@ class HttpRequest{
 public:
     //解析状态枚举
     enum PARSE_STATE{
-        REQUEST_lINE,//解析请求行
+        REQUEST_LINE,//解析请求行
         HEADERS,//解析头部
         BODY,//解析主体
         FINISH,//解析完成
@@ -35,7 +35,7 @@ public:
         CLOSED_CONNECTION,//连接关闭
     };
 
-    HttpRequest(){}
+    HttpRequest(){Init();}
     ~HttpRequest()= default;
 
     void Init();

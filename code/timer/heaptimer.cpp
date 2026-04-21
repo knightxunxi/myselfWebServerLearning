@@ -70,7 +70,7 @@ void HeapTimer::pop()
 int HeapTimer::GetNextTick()
 {
     tick();
-    size_t res = -1;
+    int res = -1;
     if(!heap_.empty()){
         res = std::chrono::duration_cast<MS>(heap_.front().expires - Clock::now()).count();
         if(res<0){res=0;}
@@ -104,14 +104,14 @@ void HeapTimer::siftup_(size_t i)
         if(heap_[j] < heap_[i]){break;}
         SwapNode_(i,j);
         i=j;
-        i=(i-1)/2;
+        j=(i-1)/2;
     }
 }
 
 bool HeapTimer::siftdown_(size_t index, size_t n)
 {
     assert(index>=0 && index<heap_.size());
-    assert(n>=0 && n<heap_.size());
+    assert(n>=0 && n<=heap_.size());
     size_t i = index;
     size_t j = i*2+1;
     while (j<n)

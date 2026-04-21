@@ -42,12 +42,12 @@ int Epoller::Wait(int timeoutMs)
 
 int Epoller::GetEventFd(size_t i) const
 {
-    assert(i<events_.size() && i>-0);
+    assert(i<events_.size() && i>=0);
     return events_[i].data.fd;
 }
 
 uint32_t Epoller::GetEvents(size_t i) const
 {
-    assert(i<events_.size() && i>-0);
+    assert(i<events_.size() && i>=0);
     return events_[i].events;
 }

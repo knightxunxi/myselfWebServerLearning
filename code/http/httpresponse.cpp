@@ -150,6 +150,7 @@ void HttpResponse::AddContent_(Buffer &buff)
     int srcFd = open((srcDir_+path_).data(),O_RDONLY);
     if(srcFd <0){
         ErrorContent(buff,"File NotFound!");
+        close(srcFd);
         return;
     }
 
@@ -157,6 +158,7 @@ void HttpResponse::AddContent_(Buffer &buff)
     int* mmRet = (int*)mmap(0,mmFilestat_.st_size,PROT_READ,MAP_PRIVATE,srcFd,0);
     if(*mmRet == -1){
         ErrorContent(buff,"File NotFound!");
+        close(srcFd);
         return;
     }
     mmFile_ = (char*)mmRet;

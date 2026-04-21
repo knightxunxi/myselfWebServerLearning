@@ -147,8 +147,10 @@ void HttpRequest::ParsePath_() // 解析请求路径（内部使用
     }
     else{
         for(auto &item: DEFAULT_HTML){
+            if(item == path_){
             path_ +=".html";
             break;
+            }
         }
     }
 
@@ -165,7 +167,7 @@ void HttpRequest::ParsePost_()
                 if(UserVerify(post_["username"],post_["password"],isLogin)){
                     path_ = "/welcome.html";
                 }else{
-                    path_ = "error.html";
+                    path_ = "/error.html";
                 }
             }
         }
